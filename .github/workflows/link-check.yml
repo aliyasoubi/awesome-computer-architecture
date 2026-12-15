@@ -45,9 +45,10 @@ jobs:
           # Raises GitHub API rate limits so github.com links aren't false positives
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # A green run does not mean every resource was validated: four links are
-      # excluded because they cannot be checked from a CI runner. Say so on
-      # every run so the exemptions stay visible rather than silent.
+      # A green run does not mean every resource was validated: some links are
+      # excluded because they cannot be checked from a CI runner, and some
+      # status codes that bot-blocking sites return count as passing. Say so on
+      # every run so neither exemption is silent.
       - name: Report link-check exemptions
         if: always()
         run: |
@@ -63,20 +64,56 @@ jobs:
               | grep -E '^[[:space:]]*"' \
               | sed -E 's/^[[:space:]]*"//; s/",?$//' \
               | sed -e 's/^/- `/' -e 's/$/`/'
+            echo
+            echo "### Status codes counted as passing"
+            echo
+            echo "\`$(sed -n 's/^accept = //p' lychee.toml)\`"
+            if grep -qE '^accept = .*"(403|429)"' lychee.toml; then
+              echo
+              echo "403 and 429 are accepted because many sites refuse CI runners."
+              echo "A link that answered with either was reachable, but its page was not verified."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # On the weekly scheduled run, open (or update) an issue listing broken links.
+      # The scheduled run keeps a single tracking issue for broken links: it
+      # updates the open one rather than filing a new issue every week, and
+      # closes it once a run finds no broken links.
+      - name: Find open broken-links issue
+        id: tracking
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --label broken-links --label automated \
+            --json number --jq 'map(.number) | min // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
       # Only for exit code 2 (genuine link failures) -- a config error must never
-      # masquerade as link rot.
-      - name: Open issue for broken links
+      # masquerade as link rot. With no issue number, the action opens a new one.
+      - name: Open or update broken-links issue
         if: steps.lychee.outputs.exit_code == 2 && github.event_name == 'schedule'
         uses: peter-evans/create-issue-from-file@v5
         with:
           title: 'Broken links detected by weekly link check'
           content-filepath: ./lychee/out.md
+          issue-number: ${{ steps.tracking.outputs.number }}
           labels: |
             broken-links
             automated
+
+      - name: Close broken-links issue
+        if: >-
+          steps.lychee.outputs.exit_code == 0 &&
+          github.event_name == 'schedule' &&
+          steps.tracking.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ steps.tracking.outputs.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+            --comment "The weekly link check found no broken links ($RUN_URL), so this issue is closed."
 
       # Fail the job on any non-zero exit, but say which kind of failure it was
       # and print the offending URLs straight into the log, so diagnosing a
