@@ -219,6 +219,7 @@ Tools, frameworks, and specifications for evaluating emerging computing paradigm
 
 - [CXL Consortium](https://computeexpresslink.org/) - Official CXL specification and resources for understanding CXL memory pooling and coherency protocols.
 - [ZSim+Ramulator](https://github.com/CMU-SAFARI/ramulator-pim) - Processing-in-Memory simulation framework combining ZSim and Ramulator.
+- [Weights-As-Compute](https://github.com/adetion/Weights-As-Compute) - Open research testbed for MoE expert paging with a JEDEC-calibrated DRAM/PIM cycle-and-energy simulator and a pre-registered MXFP4 bit-serial study.
 
 ### Hardware Security & Confidential Computing
 
