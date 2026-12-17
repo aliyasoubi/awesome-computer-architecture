@@ -236,7 +236,7 @@ Research groups that publish at computer architecture and systems venues such as
 - [ETH Zürich SAFARI Research Group](https://safari.ethz.ch/) - Led by Onur Mutlu; Processing-in-Memory (PIM), DRAM/NVM architectures, Rowhammer and hardware security, and bioinformatics acceleration.
 - [Georgia Tech FAST – Future Architectures and Systems Lab](https://fast.cc.gatech.edu/) - Led by Moinuddin Qureshi; cache and memory hierarchies, scalable memory systems, secure architecture, and quantum computing architecture.
 - [Georgia Tech Synergy Lab](https://synergy.ece.gatech.edu/) - Led by Tushar Krishna; deep learning accelerators, Network-on-Chip (NoC), spatial architectures, and AI performance modeling.
-- [Harvard Architecture, Circuits, and Compilers Group](https://vlsiarch.eecs.harvard.edu) - Power- and thermal-efficient architectures, edge AI hardware accelerators, autonomous systems, and HW/SW co-design.
+- [Harvard Silicon-to-Systems Lab (S2S)](https://sites.harvard.edu/vlsiarch/) - Led by David Brooks and Gu-Yeon Wei, formerly the Architecture, Circuits, and Compilers Group; deep learning hardware, heterogeneous systems infrastructure, hardware specialization, and efficient power delivery.
 - [KAIST – School of Computing](https://cs.kaist.ac.kr/) - School-level directory for several architecture groups publishing on NVM, SSD architectures, AI accelerators, and main memory systems.
 - [MIT CSG – Computation Structures Group](https://csg.csail.mit.edu/) - Parallel architectures, spatial accelerators, cache coherence, secure hardware, and programmable ML hardware.
 - [Princeton Parallel Group](https://parallel.princeton.edu/) - Led by David Wentzlaff; manycore processors, scalable memory systems, datacenter and cloud architectures, and open-source hardware such as OpenPiton.
@@ -246,7 +246,7 @@ Research groups that publish at computer architecture and systems venues such as
 - [TU Delft – Quantum & Computer Engineering](https://www.tudelft.nl/en/eemcs/the-faculty/departments/quantum-computer-engineering/) - Quantum computing control microarchitecture, memristor-based computing, and edge AI accelerators.
 - [UC Berkeley BAR – Berkeley Architecture Research Group](https://bar.eecs.berkeley.edu/) - RISC-V, vector architectures, out-of-order processor generators such as BOOM, and SoC design tools.
 - [UC Berkeley SLICE Lab](https://slice.eecs.berkeley.edu/) - Successor to the ADEPT Lab, focusing on open-source silicon ecosystems (RISC-V), agile hardware design methodologies, ML accelerators, and warehouse-scale computing.
-- [UCLA VAST Lab](https://vast.cs.ucla.edu/) - Led by Jason Cong; domain-specific computing, FPGA and heterogeneous acceleration, High-Level Synthesis (HLS), and automated ML hardware design tools.
+- [UCLA VAST Lab](http://vast.cs.ucla.edu/) - Led by Jason Cong; domain-specific computing, FPGA and heterogeneous acceleration, High-Level Synthesis (HLS), and automated ML hardware design tools.
 - [UIUC I-ACOMA Lab](https://iacoma.cs.uiuc.edu/) - Led by Josep Torrellas; extreme-scale architectures, parallel architectures, memory consistency models, and secure hardware.
 - [Universitat Politècnica de Catalunya (UPC) DAC](https://www.ac.upc.edu/en) - Affiliated with the Barcelona Supercomputing Center (BSC); HPC, superscalar microarchitecture, vector processors, and memory systems.
 - [University of Edinburgh – ICSA](https://informatics.ed.ac.uk/icsa) - High-performance compilers, heterogeneous computing, low-power systems, and microarchitecture.
