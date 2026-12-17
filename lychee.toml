@@ -21,7 +21,7 @@ include_fragments = "anchor-only"
 #
 # Each pattern is pinned to the one resource it exempts, not to the whole host,
 # so a newly added link on the same site is still checked. A green run therefore
-# means "every link except these four was verified" -- the link-check workflow
+# means "every link except these was verified" -- the link-check workflow
 # prints this list in its job summary on every run.
 exclude = [
   # YouTube blocks most datacenter IPs; verify manually.
@@ -35,6 +35,12 @@ exclude = [
   # Browsers repair the chain by fetching it (AIA); Linux CI runners do not,
   # so this fails only in CI. Server-side issue at UMich. Verify manually.
   "^https://vhosts\\.eecs\\.umich\\.edu/mibench/?$",
+  # Same fault at Berkeley EECS: neither host sends the intermediate that
+  # issued its leaf certificate (InCommon RSA OV SSL CA 3 for BAR, Sectigo
+  # Public Server Authentication CA OV R36 for SLICE). Browsers repair the
+  # chain via AIA; CI runners report "certificate not trusted". Verify manually.
+  "^https://bar\\.eecs\\.berkeley\\.edu/?$",
+  "^https://slice\\.eecs\\.berkeley\\.edu/?$",
 ]
 
 # Don't check email addresses (mailto: links are opt-in via include_mail)

@@ -8,8 +8,10 @@
 - [Conferences](#conferences)
 - [Simulators](#simulators)
   - [CPU Simulators](#cpu-simulators)
+  - [Functional Simulators & Emulators](#functional-simulators--emulators)
   - [GPU/Accelerator Simulators](#gpuaccelerator-simulators)
   - [Memory System Simulators](#memory-system-simulators)
+  - [Interconnection Network Simulators](#interconnection-network-simulators)
   - [Full-System/Cloud Simulators](#full-systemcloud-simulators)
   - [RTL/FPGA Simulators](#rtlfpga-simulators)
   - [Specialized/Historical Tools](#specializedhistorical-tools)
@@ -26,13 +28,9 @@
 - [Tutorials](#tutorials)
 - [Cutting-Edge Research & Emerging Architectures](#cutting-edge-research--emerging-architectures)
   - [AI & Large Language Model (LLM) Hardware](#ai--large-language-model-llm-hardware)
-  - [Advanced Packaging & Chiplets (2.5D/3D Integration)](#advanced-packaging--chiplets-25d3d-integration)
   - [Memory Disaggregation & Processing-in-Memory (PIM)](#memory-disaggregation--processing-in-memory-pim)
   - [Hardware Security & Confidential Computing](#hardware-security--confidential-computing)
 - [Research Labs in Computer Architecture & Systems](#research-labs-in-computer-architecture--systems)
-  - [Notable & Highly Influential Labs](#notable--highly-influential-labs)
-  - [Core Labs](#core-labs)
-  - [Additional Architecture & Systems Labs](#additional-architecture--systems-labs)
 - [Hall of Fame](#hall-of-fame)
 
 ## Books
@@ -59,14 +57,20 @@ The top-tier (Tier-1) academic conferences where the latest computer architectur
 
 ### CPU Simulators
 
-- [ChampSim](https://github.com/ChampSim/ChampSim) - Trace-driven simulator for branch prediction and prefetching, considered a de-facto standard for ISCA/MICRO research.
+- [ChampSim](https://github.com/ChampSim/ChampSim) - Trace-driven simulator for cache replacement, prefetching, and branch prediction research; the evaluation framework of the CRC-2 and DPC-3 championships.
 - [gem5](https://www.gem5.org/) - Modular, open-source CPU/SoC simulator used for studying cache, branch prediction, and out-of-order CPUs.
-- [MARSSx86](https://github.com/donggyukim/Marssx86) - Cycle-accurate x86 simulator for x86 microarchitecture analysis.
-- [QEMU](https://www.qemu.org/) - Fast full-system emulator heavily used for OS and software prototyping.
+- [MARSSx86](https://github.com/avadhpatel/marss) - Cycle-accurate x86 full-system simulator built on PTLsim and QEMU; legacy, last updated in 2022.
 - [Scarab](https://github.com/hpsresearchgroup/scarab) - Cycle-accurate microarchitecture simulator from HPS and ETH, with trace-driven and execution-driven modes.
 - [Sniper](https://snipersim.org/) - Interval-based multicore simulator for large-scale CMP performance studies.
 - [SST](https://sst-simulator.org/) - Parallel simulator for large-scale systems focusing on HPC/SoC co-design.
 - [ZSim](https://github.com/s5z/zsim) - Fast, scalable x86-64 multicore simulator for cache hierarchy and NUCA research.
+
+### Functional Simulators & Emulators
+
+Instruction-level models that execute programs correctly but do not model microarchitectural timing.
+
+- [QEMU](https://www.qemu.org/) - Fast full-system emulator for OS and software prototyping, often used to boot workloads or feed timing simulators.
+- [Spike](https://github.com/riscv-software-src/riscv-isa-sim) - Functional RISC-V ISA simulator, widely used as a reference model for RISC-V software and hardware verification.
 
 ### GPU/Accelerator Simulators
 
@@ -83,6 +87,11 @@ The top-tier (Tier-1) academic conferences where the latest computer architectur
 - [Ramulator](https://github.com/CMU-SAFARI/ramulator) - Original DRAM simulator covering DDR3/4, GDDR5, and HBM; superseded by Ramulator 2, kept for reproducing older studies.
 - [Ramulator 2](https://github.com/CMU-SAFARI/ramulator2) - Recommended DRAM simulator; modular and cycle-accurate, supporting DDR5, LPDDR5, HBM3, and RowHammer mitigation research.
 
+### Interconnection Network Simulators
+
+- [BookSim2](https://github.com/booksim/booksim2) - Cycle-accurate interconnection network simulator for topology, routing, and router microarchitecture studies; also used to model chiplet and interposer networks.
+- [Garnet (gem5)](https://www.gem5.org/documentation/general_docs/ruby/garnet-2/) - Detailed on-chip network model inside gem5's Ruby memory system, for evaluating NoC designs in full-system simulation.
+
 ### Full-System/Cloud Simulators
 
 - [FireSim](https://fires.im/) - FPGA-accelerated datacenter simulator for cloud hardware research.
@@ -96,7 +105,6 @@ The top-tier (Tier-1) academic conferences where the latest computer architectur
 ### Specialized/Historical Tools
 
 - [SimpleScalar](https://github.com/toddmaustin/simplesim-3.0) - Classic CPU simulator generally used for teaching pipeline basics.
-- [Spike](https://github.com/riscv-software-src/riscv-isa-sim) - RISC-V ISA reference simulator for RISC-V software development.
 
 ## Benchmarks
 
@@ -106,7 +114,7 @@ Benchmark suites crucial for evaluating computer system performance, selected ba
 - [MiBench](https://vhosts.eecs.umich.edu/mibench) - Benchmark suite for evaluating embedded systems performance.
 - [MLPerf Inference: Datacenter](https://mlcommons.org/benchmarks/inference-datacenter/) - Industry-standard datacenter inference benchmark for AI accelerator and GPU evaluation.
 - [NAS Parallel Benchmarks](https://www.nas.nasa.gov/software/npb.html) - High-performance computing benchmarks for parallel systems performance.
-- [PARSEC](https://github.com/connorimes/parsec-3.0) - Benchmark suite for shared-memory computers, heavily used in multicore research.
+- [PARSEC](https://github.com/connorimes/parsec-3.0) - Benchmark suite for shared-memory computers, heavily used in multicore research; third-party mirror of PARSEC 3.0.
 - [PolyBench/C](https://sourceforge.net/p/polybench/home/HOME) - Kernel benchmark suite for compilers and performance optimization.
 - [Rodinia](https://rodinia.cs.virginia.edu) - Heterogeneous computing benchmark suite for GPU and heterogeneous architectures.
 - [SPEC CPU2017](https://www.spec.org/cpu2017) - Standard benchmark suite for comprehensive CPU performance evaluation.
@@ -128,7 +136,7 @@ Essential tools categorized for performance analysis, power measurement, design,
 - [CACTI](https://github.com/HewlettPackard/cacti) - DRAM and SRAM cache power and area model.
 - [Intel PCM](https://github.com/intel/pcm) - Energy measurement tool for Intel processors.
 - [McPAT](https://github.com/HewlettPackard/mcpat) - Power, area, and timing modeling framework.
-- [Wattch](https://www.engineering.upenn.edu/~leebcc/teachdir/ece299_fall10/Brooks00_Wattch.pdf) - Power modeling integrated with cycle-level simulators.
+- [Wattch](https://doi.org/10.1145/339647.339657) - Architectural-level power modeling framework integrated with cycle-level simulators (ISCA 2000 paper).
 
 ### Design Language
 
@@ -180,9 +188,9 @@ Tools for compiler research, binary instrumentation, and code generation.
 
 Memory, branch, and instruction traces used as inputs for simulators and predictor research.
 
-- [CRC2 Traces](https://crc2.ece.tamu.edu/) - Traces from the Cache Replacement Championship for replacement policy research.
+- [CRC-2 Traces](https://crc2.ece.tamu.edu/?page_id=41) - SPEC CPU2006 and CloudSuite traces from the 2nd Cache Replacement Championship (ISCA 2017), with the original competition ChampSim; the traces are a rate-limited Dropbox share.
 - [CVP-1](https://www.microarch.org/cvp1/) - Championship Value Prediction framework and historical value-prediction traces; the official page marks the trace and trace-reader downloads unavailable pending rehosting.
-- [DPC-3 Traces](https://dpc3.compas.cs.stonybrook.edu/) - Traces from the Data Prefetching Championship for prefetcher design and evaluation.
+- [DPC-3 Traces](https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/) - SPEC CPU2006 and CPU2017 ChampSim traces from the 3rd Data Prefetching Championship, for prefetcher and cache research.
 
 ## Tutorials
 
@@ -199,18 +207,13 @@ Online courses and specific guides for learning computer architecture, catering 
 
 ## Cutting-Edge Research & Emerging Architectures
 
-Tools and frameworks actively used in recent top-tier publications (ISCA, MICRO, HPCA, ASPLOS) to evaluate next-generation computing paradigms.
+Tools, frameworks, and specifications for evaluating emerging computing paradigms.
 
 ### AI & Large Language Model (LLM) Hardware
 
 - [ASTRA-sim](https://github.com/astra-sim/astra-sim) - Distributed deep learning training simulator for modeling multi-GPU communication and network endpoints.
 - [Sparseloop](https://github.com/Accelergy-Project/micro22-sparseloop-artifact) - Analytical modeling for sparse tensor accelerators exploring hardware exploitation of unstructured/structured sparsity.
 - [Timeloop + Accelergy](https://github.com/Accelergy-Project/accelergy-timeloop-infrastructure) - Joint performance and energy modeling for full design-space exploration of AI chips and DNN accelerators.
-
-### Advanced Packaging & Chiplets (2.5D/3D Integration)
-
-- [Booksim2](https://github.com/booksim/booksim2) - Cycle-accurate network-on-chip (NoC) simulator for modeling Network-on-Interposer (NoI) and chiplet routing.
-- [Garnet (gem5)](https://www.gem5.org/documentation/general_docs/ruby/garnet-2/) - Detailed NoC model integrated into gem5 for on-chip network design and evaluation.
 
 ### Memory Disaggregation & Processing-in-Memory (PIM)
 
@@ -224,43 +227,35 @@ Tools and frameworks actively used in recent top-tier publications (ISCA, MICRO,
 
 ## Research Labs in Computer Architecture & Systems
 
-A curated list of research groups with sustained, high-impact contributions in top-tier computer architecture and systems venues such as ISCA, MICRO, HPCA, and ASPLOS.
+Research groups that publish at computer architecture and systems venues such as ISCA, MICRO, HPCA, and ASPLOS, in alphabetical order.
 
-### Notable & Highly Influential Labs
-
-- [CMU CALCM – Computer Architecture Lab at Carnegie Mellon](https://research.ece.cmu.edu/calcm/) - The primary architecture hub at CMU, historically and currently strong in storage systems, non-volatile memories, accelerators, parallel processing, and HW/SW co-design.
-- [Georgia Tech FAST – Future Architectures and Systems Lab](https://fast.cc.gatech.edu/) - Led by Moinuddin Qureshi, with world-class research on cache/memory hierarchies, scalable memory systems, secure architecture, and quantum computing architecture.
-- [UC Berkeley SLICE Lab](https://slice.eecs.berkeley.edu/) - Successor to the ADEPT Lab, focusing on open-source silicon ecosystems (RISC-V), agile hardware design methodologies, ML accelerators, and warehouse-scale computing.
-- [UIUC I-ACOMA Lab](https://iacoma.cs.uiuc.edu/) - Led by Josep Torrellas, renowned for work on extreme-scale architectures, parallel architectures, memory consistency models, and secure hardware.
-
-### Core Labs
-
-- [Cambridge Computer Architecture Group (CAG)](https://www.cst.cam.ac.uk/research/comparch) - Specializes in manycore and interconnect architectures, memory systems, on-chip networks, and secure, low-power design.
-- [Cornell Computer Systems Laboratory (CSL)](https://www.csl.cornell.edu/) - A powerhouse for HW/SW co-design, datacenter networking microarchitecture, secure enclaves, scalable servers, and agile hardware.
-- [EPFL PARSA / EcoCloud](https://parsa.epfl.ch/) - Focuses on datacenter and cloud server architectures, rack-scale computing, energy-efficient computing, and hardware for big data.
-- [ETH Zürich SAFARI Research Group](https://safari.ethz.ch/) - Led by Onur Mutlu, a highly prolific lab pioneering Processing-in-Memory (PIM), DRAM/NVM architectures, Rowhammer/hardware security, and bioinformatics acceleration.
-- [Georgia Tech Synergy Lab](https://synergy.ece.gatech.edu/) - Led by Tushar Krishna, leading research in deep learning accelerators, Network-on-Chip (NoC), spatial architectures, and AI performance modeling.
-- [Harvard Architecture, Circuits, and Compilers Group](https://vlsiarch.eecs.harvard.edu) - Renowned for pioneering work in power/thermal-efficient architectures, edge AI hardware accelerators, autonomous systems, and HW/SW co-design.
-- [MIT CSG – Computation Structures Group](https://csg.csail.mit.edu/) - Highly influential in parallel architectures, spatial accelerators, cache coherence, secure hardware, and programmable ML hardware.
-- [Princeton Parallel Group](https://parallel.princeton.edu/) - Led by David Wentzlaff, known for manycore processors, scalable memory systems, datacenter/cloud architectures, and open-source hardware (e.g., OpenPiton).
-- [Stanford AHA – Agile Hardware Project](https://aha.stanford.edu/) - Pushing the boundaries of domain-specific accelerators, CGRAs, reconfigurable fabrics, memory systems, and agile hardware design tooling.
-- [Tsinghua PACMAN Group](https://pacman.cs.tsinghua.edu.cn/) - Focuses on high-performance processors, accelerators for AI and HPC, memory systems, and heterogeneous systems design.
-- [UCLA VAST Lab](https://vast.cs.ucla.edu/) - Led by Jason Cong, pioneers in domain-specific computing, FPGA/heterogeneous acceleration, High-Level Synthesis (HLS), and automated ML hardware design tools.
-- [Universitat Politècnica de Catalunya (UPC) DAC](https://www.ac.upc.edu/en) - Deeply integrated with the Barcelona Supercomputing Center (BSC), conducting world-leading research in HPC, superscalar microarchitecture, vector processors, and memory systems.
-- [University of Michigan – Computer Engineering Lab (CE)](https://ce.engin.umich.edu/) - Home to multiple top PIs researching secure/trustworthy hardware, in-memory computing, energy-efficient architectures, and robust system design.
-- [University of Toronto – EECG](https://www.eecg.utoronto.ca/) - Contains multiple elite sub-groups, globally recognized for energy-efficient ML systems, GPU microarchitecture, FPGA design, and memory for AI.
-- [University of Washington – Sampa Lab](https://sampa.cs.washington.edu/) - Cutting-edge work in large-scale systems, approximate computing, DNA data storage, ML systems, and novel hardware substrates.
-- [UT Austin LCA – Laboratory for Computer Architecture](https://lca.ece.utexas.edu/) - Elite research in core CPU microarchitecture, branch prediction, cache/memory hierarchies, GPU memory systems, and hardware reliability.
-- [UW–Madison Computer Architecture](https://engineering.wisc.edu/departments/electrical-computer-engineering/research/computer-systems-and-architecture/) - A historically legendary hub for architecture, focusing on classic and modern CPU microarchitecture, memory consistency models, heterogeneous computing, and tool development (e.g., gem5).
-
-### Additional Architecture & Systems Labs
-
+- [Cambridge Computer Architecture Group (CAG)](https://www.cst.cam.ac.uk/research/comparch) - Manycore and interconnect architectures, memory systems, on-chip networks, and secure, low-power design.
+- [CMU CALCM – Computer Architecture Lab at Carnegie Mellon](https://research.ece.cmu.edu/calcm/) - Computer architecture research at Carnegie Mellon, covering storage systems, non-volatile memories, accelerators, parallel processing, and HW/SW co-design.
+- [Cornell Computer Systems Laboratory (CSL)](https://www.csl.cornell.edu/) - HW/SW co-design, datacenter networking microarchitecture, secure enclaves, scalable servers, and agile hardware.
+- [EPFL PARSA / EcoCloud](https://parsa.epfl.ch/) - Datacenter and cloud server architectures, rack-scale computing, energy-efficient computing, and hardware for big data.
+- [ETH Zürich SAFARI Research Group](https://safari.ethz.ch/) - Led by Onur Mutlu; Processing-in-Memory (PIM), DRAM/NVM architectures, Rowhammer and hardware security, and bioinformatics acceleration.
+- [Georgia Tech FAST – Future Architectures and Systems Lab](https://fast.cc.gatech.edu/) - Led by Moinuddin Qureshi; cache and memory hierarchies, scalable memory systems, secure architecture, and quantum computing architecture.
+- [Georgia Tech Synergy Lab](https://synergy.ece.gatech.edu/) - Led by Tushar Krishna; deep learning accelerators, Network-on-Chip (NoC), spatial architectures, and AI performance modeling.
+- [Harvard Architecture, Circuits, and Compilers Group](https://vlsiarch.eecs.harvard.edu) - Power- and thermal-efficient architectures, edge AI hardware accelerators, autonomous systems, and HW/SW co-design.
 - [KAIST – School of Computing](https://cs.kaist.ac.kr/) - School-level directory for several architecture groups publishing on NVM, SSD architectures, AI accelerators, and main memory systems.
+- [MIT CSG – Computation Structures Group](https://csg.csail.mit.edu/) - Parallel architectures, spatial accelerators, cache coherence, secure hardware, and programmable ML hardware.
+- [Princeton Parallel Group](https://parallel.princeton.edu/) - Led by David Wentzlaff; manycore processors, scalable memory systems, datacenter and cloud architectures, and open-source hardware such as OpenPiton.
 - [Seoul National University – HPCS Lab](https://hpcs.snu.ac.kr/) - High Performance Computer System Lab, working on deep learning accelerators, GPU architectures, advanced memory structures, and hardware-software co-design.
-- [TU Delft – Quantum & Computer Engineering](https://www.tudelft.nl/en/eemcs/the-faculty/departments/quantum-computer-engineering/) - Leading European research in quantum computing control microarchitecture, memristor-based computing, and edge AI accelerators.
-- [UC Berkeley BAR – Berkeley Architecture Research Group](https://bar.eecs.berkeley.edu/) - Deeply influential in the RISC-V movement, vector architectures, out-of-order processor generators (BOOM), and SoC design tools.
-- [University of Edinburgh – ICSA](https://informatics.ed.ac.uk/icsa) - A leading European institute known for high-performance compilers, heterogeneous computing, low-power systems, and advanced microarchitecture.
-- [University of Manchester – APT Group](https://www.cs.manchester.ac.uk/research/expertise/advanced-processor-technologies/) - Famous for the SpiNNaker project, neuromorphic computing, and massive-scale many-core systems.
+- [Stanford AHA – Agile Hardware Project](https://aha.stanford.edu/) - Domain-specific accelerators, CGRAs, reconfigurable fabrics, memory systems, and agile hardware design tooling.
+- [Tsinghua PACMAN Group](https://pacman.cs.tsinghua.edu.cn/) - High-performance processors, accelerators for AI and HPC, memory systems, and heterogeneous systems design.
+- [TU Delft – Quantum & Computer Engineering](https://www.tudelft.nl/en/eemcs/the-faculty/departments/quantum-computer-engineering/) - Quantum computing control microarchitecture, memristor-based computing, and edge AI accelerators.
+- [UC Berkeley BAR – Berkeley Architecture Research Group](https://bar.eecs.berkeley.edu/) - RISC-V, vector architectures, out-of-order processor generators such as BOOM, and SoC design tools.
+- [UC Berkeley SLICE Lab](https://slice.eecs.berkeley.edu/) - Successor to the ADEPT Lab, focusing on open-source silicon ecosystems (RISC-V), agile hardware design methodologies, ML accelerators, and warehouse-scale computing.
+- [UCLA VAST Lab](https://vast.cs.ucla.edu/) - Led by Jason Cong; domain-specific computing, FPGA and heterogeneous acceleration, High-Level Synthesis (HLS), and automated ML hardware design tools.
+- [UIUC I-ACOMA Lab](https://iacoma.cs.uiuc.edu/) - Led by Josep Torrellas; extreme-scale architectures, parallel architectures, memory consistency models, and secure hardware.
+- [Universitat Politècnica de Catalunya (UPC) DAC](https://www.ac.upc.edu/en) - Affiliated with the Barcelona Supercomputing Center (BSC); HPC, superscalar microarchitecture, vector processors, and memory systems.
+- [University of Edinburgh – ICSA](https://informatics.ed.ac.uk/icsa) - High-performance compilers, heterogeneous computing, low-power systems, and microarchitecture.
+- [University of Manchester – APT Group](https://www.cs.manchester.ac.uk/research/expertise/advanced-processor-technologies/) - Home of the SpiNNaker project; neuromorphic computing and large-scale many-core systems.
+- [University of Michigan – Computer Engineering Lab (CE)](https://ce.engin.umich.edu/) - Several faculty groups working on secure and trustworthy hardware, in-memory computing, energy-efficient architectures, and robust system design.
+- [University of Toronto – EECG](https://www.eecg.utoronto.ca/) - Several research groups working on energy-efficient ML systems, GPU microarchitecture, FPGA design, and memory for AI.
+- [University of Washington – Sampa Lab](https://sampa.cs.washington.edu/) - Large-scale systems, approximate computing, DNA data storage, ML systems, and novel hardware substrates.
+- [UT Austin LCA – Laboratory for Computer Architecture](https://lca.ece.utexas.edu/) - CPU microarchitecture, branch prediction, cache and memory hierarchies, GPU memory systems, and hardware reliability.
+- [UW–Madison Computer Architecture](https://engineering.wisc.edu/departments/electrical-computer-engineering/research/computer-systems-and-architecture/) - CPU microarchitecture, memory consistency models, heterogeneous computing, and simulation infrastructure such as gem5.
 
 ## Hall of Fame
 
